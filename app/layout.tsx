@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,6 +14,8 @@ const notoThai = Noto_Sans_Thai({
   subsets: ["thai"],
 });
 
+const SOCIAL_CARD = socialCard("https://notes-app.bookchaowalit.com");
+
 export const metadata: Metadata = {
   title: "Notes App | Bookchaowalit",
   description: "Plain-text notes with search, saved in this browser only. No account, no sync.",
@@ -22,19 +25,8 @@ export const metadata: Metadata = {
   publisher: "Bookchaowalit",
   metadataBase: new URL("https://notes-app.bookchaowalit.com"),
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: "Notes App | Bookchaowalit",
-    description: "Plain-text notes with search, saved in this browser only. No account, no sync.",
-    siteName: "Bookchaowalit",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Notes App | Bookchaowalit",
-    description: "Plain-text notes with search, saved in this browser only. No account, no sync.",
-    creator: "@bookchaowalit",
-  },
+  openGraph: { type: "website", url: "/", locale: "en_US", title: "Notes App | Bookchaowalit", description: "Plain-text notes with search, saved in this browser only. No account, no sync.", siteName: "Bookchaowalit", ...SOCIAL_CARD.openGraph },
+  twitter: { creator: "@bookchaowalit", ...SOCIAL_CARD.twitter },
   robots: { index: true, follow: true },
 };
 

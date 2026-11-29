@@ -6,7 +6,9 @@ describe("page metadata", () => {
   // BOO-402: the description promised "markdown-ish body text"; the editor is plain text.
   it("describes the plain-text notebook in every description", async () => {
     const { metadata } = await import("../app/layout");
-    const descriptions = [metadata.description, metadata.openGraph?.description, metadata.twitter?.description];
+    // the X card sets no text of its own: Next.js fills twitter:title/description from openGraph
+    expect(metadata.twitter).not.toHaveProperty("description");
+    const descriptions = [metadata.description, metadata.openGraph?.description];
     for (const text of descriptions) {
       expect(text).toContain("Plain-text notes");
       expect(text).not.toMatch(/markdown/i);
