@@ -2,7 +2,7 @@
 
 A plain-text notebook kept in this browser: make a leaf, write, search, remove. Newest first; nothing leaves the browser.
 
-Live: https://notes-app.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://notes-app.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 

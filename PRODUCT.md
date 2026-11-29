@@ -27,7 +27,7 @@ A portfolio visitor who wants a quiet scratch notebook in one browser.
 ## Live URL and deploy state
 
 - Live: https://notes-app.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-notes-app-frontend` is deployed only by CLI. Its last production deploy is the CVE patch (2026-10-23, CLI, commit 33672a8). Its Git link names the old repository `bookchaowalit/bookchaowalit-notes-app-frontend`, so a push to `main` does not deploy: the L2 work stays undeployed until the owner reconnects Vercel Git to this repository (owner action D9). `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project `productivity-notes-app-web`, org `personal-yu0`).
+- The Vercel project `bookchaowalit-notes-app-frontend` is Git-linked to this repository, production branch `main`: a push to `main` starts a production deploy. Verified 2026-11-28 via the Vercel API: production was at commit `47e24f5` (deployed via Vercel Git). CI and the Vercel deploy run separately.
 
 ## Boundaries
 
